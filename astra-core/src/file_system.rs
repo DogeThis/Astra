@@ -590,7 +590,7 @@ impl CobaltFileSystemProxy {
 
     pub fn list_scripts(&self) -> Result<BTreeSet<String>> {
         let mut scripts = self.main_file_system.list_files(
-            r"StreamingAssets\aa\Switch\fe_assets_scripts",
+            "StreamingAssets/aa/Switch/fe_assets_scripts",
             "*.txt.bundle",
             false,
         )?;
@@ -620,7 +620,7 @@ impl CobaltFileSystemProxy {
             .join(script_file_name)
             .with_extension("txt");
         let base_path =
-            Path::new(r"StreamingAssets\aa\Switch\fe_assets_scripts").join(script_file_name);
+            Path::new("StreamingAssets/aa/Switch/fe_assets_scripts").join(script_file_name);
         let script_path = base_path.with_extension("lua");
 
         // Try reading an existing script from the Cobalt FS.
